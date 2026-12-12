@@ -1,0 +1,11 @@
+{
+  "resolution": 2,
+  "model": "ours_lite",
+  "preprocesspoints": 0,
+  "test_iteration": 15000,
+  "duration": 50,
+  "densify": 1,
+  "rgbfunction": "None",
+  "loader": "mvsanywhere",
+  "rdpip": "train_ours_lite"
+}

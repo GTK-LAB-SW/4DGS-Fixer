@@ -1,0 +1,57 @@
+# Local datasets, external code and model weights
+/DATA/
+/data/
+/weights/
+/checkpoints/
+/.build-deps/
+/.local-deps/
+/thirdparty/mvsanywhere/weights/
+/thirdparty/mmcv/
+/thirdparty/pytorch3d/
+/thirdparty/gsplat/gsplat/cuda/csrc/third_party/glm/
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.ply
+*.onnx
+.cache/
+.env
+.env.*
+
+# Python and native builds
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.dylib
+*.a
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors, desktop and scratch files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+*.tmp
+*.bak
+
+# Training / experiment outputs
+/log/
+/logs/
+/gsfixerresults/
+/output/
+/outputs/
+/runs/
+_logs_multi_gpu/
+*.log
+repair_cache_visualization/

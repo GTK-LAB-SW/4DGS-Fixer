@@ -1,0 +1,6 @@
+{
+  "model": "ours_lite",
+  "test_iteration": 10000,
+  "emsstart": 30000,
+  "rdpip": "train_ours_lite"
+}

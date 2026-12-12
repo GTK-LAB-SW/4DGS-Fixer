@@ -1,0 +1,10 @@
+{
+  "resolution": 2,
+  "model": "ours_lite",
+  "preprocesspoints": 0,
+  "test_iteration": 30000,
+  "densify": 1,
+  "rgbfunction": "None",
+  "loader": "colmap",
+  "rdpip": "train_ours_lite"
+}

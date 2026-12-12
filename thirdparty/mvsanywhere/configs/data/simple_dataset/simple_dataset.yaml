@@ -1,0 +1,4 @@
+!!python/object:mvsanywhere.options.DataOptions
+dataset: simple_images
+frame_tuple_type: dense_offline
+split: test
