@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4DGS-Fixer</title>
+  <meta name="description" content="4DGS-Fixer: Generative Sparse-View 4D Gaussian Splatting with Iterative Refinement Guided by Video Diffusion Priors" />
+  <meta property="og:title" content="4DGS-Fixer" />
+  <meta property="og:image" content="assets/sliders/hero_after.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,650;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="top">
+    <!-- GeoFix-style first screen: comparison as background, content + abstract overlaid -->
+    <header class="splash">
+      <div class="compare splash-compare" data-compare data-auto-slide data-label-before="Before" data-label-after="After">
+        <img class="compare-after" src="assets/sliders/hero_after.jpg" alt="4DGS-Fixer" draggable="false" />
+        <div class="compare-before-wrap">
+          <img class="compare-before" src="assets/sliders/hero_before.jpg" alt="Baseline" draggable="false" />
+        </div>
+        <div class="compare-handle" aria-hidden="true">
+          <span class="compare-line"></span>
+          <span class="compare-knob">
+            <span class="compare-arrow compare-arrow-left"></span>
+            <span class="compare-arrow compare-arrow-right"></span>
+          </span>
+        </div>
+        <input class="compare-range" type="range" min="0" max="100" value="42" aria-label="Drag to compare before and after" />
+      </div>
+
+      <div class="splash-overlay">
+        <div class="wrap splash-content">
+          <p class="venue">SIGGRAPH Asia 2026 · Technical Communications</p>
+          <h1>4DGS-Fixer</h1>
+          <p class="subtitle">
+            Generative Sparse-View 4D Gaussian Splatting with Iterative Refinement Guided by Video Diffusion Priors
+          </p>
+
+          <p class="authors">
+            Haitao Huang<sup>1,*</sup>,
+            Shenghao Zhao<sup>2,*</sup>,
+            Boyuan Tian<sup>1</sup>,
+            Shin-Fang Chng<sup>1</sup>,
+            Songlin Yang<sup>3</sup>,
+            Sheila Lim Yann Tsern<sup>2</sup>,
+            Huangying Zhan<sup>1,†</sup>,
+            Yi Xu<sup>1</sup>,
+            Anyi Rao<sup>3</sup>,
+            Frank Guan<sup>2</sup>
+          </p>
+
+          <div class="affiliation-logos" aria-label="Affiliations">
+            <a class="affil-logo affil-goertek" href="https://www.goertek.com/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/goertek-white.png" alt="Goertek" />
+              <span class="affil-index">1</span>
+            </a>
+            <a class="affil-logo affil-sit" href="https://www.singaporetech.edu.sg/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/sit-retina.png" alt="Singapore Institute of Technology" />
+              <span class="affil-index">2</span>
+            </a>
+            <a class="affil-logo affil-hkust" href="https://www.hkust.edu.hk/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/hkust-horizontal.svg" alt="HKUST" />
+              <span class="affil-index">3</span>
+            </a>
+          </div>
+          <p class="affil-legend">
+            <sup>1</sup>Goertek Alpha Labs &nbsp;&nbsp;
+            <sup>2</sup>Singapore Institute of Technology &nbsp;&nbsp;
+            <sup>3</sup>The Hong Kong University of Science and Technology
+          </p>
+          <p class="notes"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>†</sup>Corresponding author</p>
+
+          <div class="link-row">
+            <a class="chip" href="https://doi.org/10.1145/3829339.3847859" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+            <a class="chip" href="https://arxiv.org/abs/2609.21176" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true"><i class="ai ai-arxiv"></i></span>
+              <span>arXiv</span>
+            </a>
+            <a class="chip" id="code-link" href="https://github.com/GTK-LAB-SW/4DGS-Fixer/tree/main" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span>
+              <span>Code</span>
+            </a>
+            <a class="chip" href="#bibtex">
+              <span class="icon" aria-hidden="true"><i class="fas fa-quote-left"></i></span>
+              <span>BibTeX</span>
+            </a>
+          </div>
+
+          <section class="splash-abstract" id="abstract">
+            <h2>Abstract</h2>
+            <div class="abstract-body">
+              <p>
+                This paper addresses dynamic scene synthesis from sparse-view videos.
+                Existing methods employ geometric priors, adaptive optimization, or density-control strategies
+                to improve 4D Gaussian modeling under sparse observations. However, they cannot fundamentally
+                resolve the ill-posed problem caused by insufficient observations and missing scene information.
+                Moreover, sparse-view 4D Gaussian Splatting (4DGS) often suffers from poor geometric initialization:
+                with only a few input views, COLMAP typically reconstructs sparse and incomplete point clouds,
+                leaving large scene regions without sufficient Gaussian support and making them difficult to recover
+                through subsequent optimization.
+              </p>
+              <p>
+                To address these limitations, we propose a novel iterative refinement framework based on a video
+                diffusion model to improve the completeness and consistency of dynamic 4D scenes. Specifically,
+                we first estimate multi-view depth maps and fuse them into dense point clouds to provide more
+                complete geometric initialization for a dynamic 4DGS representation. We then employ a pretrained
+                video restoration model to refine sequences rendered along novel camera trajectories at different
+                time steps. The restored sequences serve as pseudo-supervision to regularize and iteratively refine
+                the 4DGS representation. Experiments on a widely used benchmark dataset show that our method
+                substantially outperforms existing baselines, improving PSNR by nearly 2&nbsp;dB over the previous
+                best method.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <h2>Method</h2>
+        <p class="section-lead">From four synchronized views to a dynamic scene, refined with video diffusion.</p>
+        <figure class="figure">
+          <a class="figure-zoom" href="assets/method/pipeline.png" aria-label="Enlarge the 4DGS-Fixer pipeline" aria-haspopup="dialog">
+            <img src="assets/method/pipeline.png" width="1696" height="664" alt="Two-stage pipeline from multi-view depth fusion to diffusion-guided 4D Gaussian refinement" />
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" />
+            </svg>
+          </a>
+        </figure>
+        <dialog class="pipeline-viewer" aria-label="4DGS-Fixer pipeline">
+          <form method="dialog">
+            <button type="button" class="text-btn" id="pipeline-size">Actual size</button>
+            <button class="text-btn" autofocus>Close</button>
+          </form>
+          <div class="pipeline-scroll" tabindex="0" role="region" aria-label="Pipeline diagram">
+            <img src="assets/method/pipeline.png" width="1696" height="664" alt="Stage 1 fuses depth maps to initialize 4D Gaussians. Stage 2 repeatedly renders and restores novel views to update the Gaussians." />
+          </div>
+        </dialog>
+        <div class="method-stages">
+          <div>
+            <h3><span>Stage 1</span>Dense geometry initialization</h3>
+            <p>At each timestamp, we fuse depth maps from the input cameras into a dense point cloud. These points initialize the 4D Gaussians in areas where sparse reconstruction leaves gaps.</p>
+          </div>
+          <div>
+            <h3><span>Stage 2</span>Diffusion-guided refinement</h3>
+            <p>A frozen video diffusion model restores views rendered between two cameras. We cache these frames and use them with the input images to iteratively refine the Gaussians.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="quantitative">
+      <div class="wrap">
+        <h2>Quantitative comparisons</h2>
+        <p class="section-lead single-line">
+          Aggregate results on Neural 3D Video (six scenes) · training cameras <strong>1 / 10 / 13 / 20</strong> · remaining cameras held out.
+        </p>
+        <div class="metric-strip">
+          <div>
+            <strong>24.18</strong>
+            <span>PSNR ↑ · Neural3DV (ours)</span>
+          </div>
+          <div>
+            <strong>22.29</strong>
+            <span>PSNR ↑ · 4C4D</span>
+          </div>
+          <div>
+            <strong>+1.89 dB</strong>
+            <span>Over prior best method</span>
+          </div>
+        </div>
+        <figure class="benchmark">
+          <div class="benchmark-scroll">
+            <table aria-label="Neural3DV held-out results with four training cameras" aria-describedby="score-key">
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">PSNR <span>↑</span></th>
+                  <th scope="col">DSSIM₁ <span>↓</span></th>
+                  <th scope="col">DSSIM₂ <span>↓</span></th>
+                  <th scope="col">LPIPS <span>↓</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">STGS <small>Li et al., 2024</small></th>
+                  <td>17.70</td><td>0.158</td><td>0.107</td><td>0.325</td>
+                </tr>
+                <tr>
+                  <th scope="row">4DGS <small>Yang et al., 2024</small></th>
+                  <td>20.60</td><td>0.143</td><td>0.094</td><td>0.244</td>
+                </tr>
+                <tr>
+                  <th scope="row">4DGaussians <small>Wu et al., 2024</small></th>
+                  <td>20.82</td><td>0.117</td><td>0.077</td><td>0.190</td>
+                </tr>
+                <tr class="runner-up">
+                  <th scope="row">4C4D <small>Zhou et al., 2026</small></th>
+                  <td>22.29</td><td>0.098</td><td>0.062</td><td>0.146</td>
+                </tr>
+                <tr class="best">
+                  <th scope="row">4DGS-Fixer <span>(Ours)</span></th>
+                  <td>24.18</td><td>0.086</td><td>0.053</td><td>0.128</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption id="score-key">
+            <strong>Best</strong> · <span class="key-second">Second best</span> &nbsp; · &nbsp;
+            Higher PSNR (dB) and lower DSSIM and LPIPS are better.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="qualitative">
+      <div class="wrap">
+        <h2>Qualitative comparisons</h2>
+        <p class="section-lead">From top to bottom, each column shows the ground truth (GT), 4C4D and <strong>4DGS-Fixer (Ours)</strong>.</p>
+        <figure class="figure">
+          <img src="assets/results/qualitative_paper.jpg" width="1400" height="609" alt="Five views from the paper comparing ground truth, 4C4D and 4DGS-Fixer across three rows" />
+          <figcaption>Red boxes mark regions of interest.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section alt" id="interactive">
+      <div class="wrap">
+        <h2>Interactive scene comparisons</h2>
+        <p class="section-lead">Choose a scene and drag the divider to compare the dense initialization with 4DGS-Fixer.</p>
+        <div class="scene-viewer">
+          <div class="compare" data-compare data-label-before="Dense initialization" data-label-after="4DGS-Fixer">
+            <img class="compare-after" src="assets/sliders/coffee_martini_after.jpg" alt="4DGS-Fixer" draggable="false" />
+            <div class="compare-before-wrap">
+              <img class="compare-before" src="assets/sliders/coffee_martini_before.jpg" alt="Dense initialization" draggable="false" />
+            </div>
+            <div class="compare-handle" aria-hidden="true">
+              <span class="compare-line"></span>
+              <span class="compare-knob">
+                <span class="compare-arrow compare-arrow-left"></span>
+                <span class="compare-arrow compare-arrow-right"></span>
+              </span>
+            </div>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-labelledby="scene-title" />
+          </div>
+          <div>
+            <div class="scene-heading" aria-live="polite" aria-atomic="true">
+              <h3 id="scene-title">Coffee Martini</h3>
+              <span class="scene-count">01 / 06</span>
+            </div>
+            <div class="scene-picker" role="group" aria-label="Select a scene">
+              <button type="button" aria-pressed="true" data-before="assets/sliders/coffee_martini_before.jpg">
+                <img src="assets/sliders/coffee_martini_after.jpg" alt="" />
+                Coffee Martini
+              </button>
+              <button type="button" aria-pressed="false" data-before="assets/sliders/cook_spinach_before.jpg">
+                <img src="assets/sliders/cook_spinach_after.jpg" alt="" />
+                Cook Spinach
+              </button>
+              <button type="button" aria-pressed="false" data-before="assets/sliders/cut_roasted_beef_before.jpg">
+                <img src="assets/sliders/cut_roasted_beef_after.jpg" alt="" />
+                Cut Roasted Beef
+              </button>
+              <button type="button" aria-pressed="false" data-before="assets/sliders/flame_steak_before.jpg">
+                <img src="assets/sliders/flame_steak_after.jpg" alt="" />
+                Flame Steak
+              </button>
+              <button type="button" aria-pressed="false" data-before="assets/sliders/sear_steak_before.jpg">
+                <img src="assets/sliders/sear_steak_after.jpg" alt="" />
+                Sear Steak
+              </button>
+              <button type="button" aria-pressed="false" data-before="assets/sliders/flame_salmon_before.jpg">
+                <img src="assets/sliders/flame_salmon_after.jpg" alt="" />
+                Flame Salmon
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="bibtex">
+      <div class="wrap bib-wrap">
+        <h2>BibTeX</h2>
+        <pre id="bibtex-block" class="bibtex">@inproceedings{Huang_4DGSFixer_2026_SA,
+  title     = {{4DGS-Fixer}: Generative Sparse-View {4D} Gaussian Splatting
+               with Iterative Refinement Guided by Video Diffusion Priors},
+  author    = {Huang, Haitao and Zhao, Shenghao and Tian, Boyuan
+               and Chng, Shin-Fang and Yang, Songlin and Lim, Sheila
+               and Zhan, Huangying and Xu, Yi and Rao, Anyi and Guan, Frank},
+  booktitle = {SIGGRAPH Asia 2026 Technical Communications
+               (SA Technical Communications '26)},
+  year      = {2026},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3829339.3847859},
+  url       = {https://doi.org/10.1145/3829339.3847859}
+}</pre>
+        <p class="bib-actions"><button type="button" class="text-btn" id="copy-bib">Copy citation</button></p>
+      </div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="wrap narrow">
+        <h2>Code</h2>
+        <p class="section-lead left">
+          <a href="https://github.com/GTK-LAB-SW/4DGS-Fixer/tree/main">View the 4DGS-Fixer implementation on GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>4DGS-Fixer · SIGGRAPH Asia 2026 Technical Communications</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
