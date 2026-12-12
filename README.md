@@ -26,24 +26,24 @@
   <a href="#citation"><strong>BibTeX</strong></a>
 </p>
 
-## <a id="table-of-contents" name="table-of-contents">📑</a> Table of Contents
+## <a id="table-of-contents" name="table-of-contents"></a>📑 Table of Contents
 
-**Research** &nbsp; [🎬 Overview](#overview) &nbsp;·&nbsp; [📊 Results](#results) &nbsp;·&nbsp; [🧭 Getting started](#getting-started)
+**Research** &nbsp; <a href="#overview"><kbd>🎬 Overview</kbd></a> <a href="#results"><kbd>📊 Results</kbd></a> <a href="#getting-started"><kbd>🧭 Getting started</kbd></a>
 
-**Setup** &nbsp; [🔧 Installation](#installation) &nbsp;·&nbsp; [💾 Checkpoints](#checkpoints) &nbsp;·&nbsp; [📸 Prepare a scene](#prepare-a-scene)
+**Setup** &nbsp; <a href="#installation"><kbd>🔧 Installation</kbd></a> <a href="#checkpoints"><kbd>💾 Checkpoints</kbd></a> <a href="#prepare-a-scene"><kbd>📸 Prepare a scene</kbd></a>
 
-**Experiments** &nbsp; [🚀 Training](#training) &nbsp;·&nbsp; [🎥 Evaluation](#evaluation) &nbsp;·&nbsp; [⚡ Multi-GPU training](#multi-gpu-training) &nbsp;·&nbsp; [🩺 Troubleshooting](#troubleshooting)
+**Experiments** &nbsp; <a href="#training"><kbd>🚀 Training</kbd></a> <a href="#evaluation"><kbd>🎥 Evaluation</kbd></a> <a href="#multi-gpu-training"><kbd>⚡ Multi-GPU training</kbd></a> <a href="#troubleshooting"><kbd>🩺 Troubleshooting</kbd></a>
 
-**Reference** &nbsp; [📁 Project layout](#project-layout) &nbsp;·&nbsp; [🙏 Acknowledgments](#acknowledgments) &nbsp;·&nbsp; [📄 License](#license) &nbsp;·&nbsp; [📚 Citation](#citation)
+**Reference** &nbsp; <a href="#project-layout"><kbd>📁 Project layout</kbd></a> <a href="#acknowledgments"><kbd>🙏 Acknowledgments</kbd></a> <a href="#license"><kbd>📄 License</kbd></a> <a href="#citation"><kbd>📚 Citation</kbd></a>
 
-## <a id="overview" name="overview">🎬</a> Overview
+## <a id="overview" name="overview"></a>🎬 Overview
 
 ![4DGS-Fixer initializes 4D Gaussians from fused depth, then refines them using restored novel views.](assets/pipeline.png)
 
 1. **Initialize the geometry.** We estimate depth from the training views at each timestamp and fuse the depth maps into a dense point cloud. These points give the Gaussians a starting position in regions where sparse reconstruction leaves gaps.
 2. **Refine novel views.** At a fixed timestamp, we render a sequence along a path between two observed cameras. A frozen video diffusion model restores the sequence using the endpoint images as references. We cache the restored frames and train the Gaussians against both the observed images and the cached targets.
 
-## <a id="results" name="results">📊</a> Results
+## <a id="results" name="results"></a>📊 Results
 
 On six Neural3DV scenes, 4DGS-Fixer improves held-out PSNR by **1.89 dB** over 4C4D.
 [Table 1 of the paper](https://doi.org/10.1145/3829339.3847859) reports the following scores using cameras **1, 10, 13 and 20** for training and all remaining cameras for testing.
@@ -56,7 +56,7 @@ On six Neural3DV scenes, 4DGS-Fixer improves held-out PSNR by **1.89 dB** over 4
 | 4C4D (Zhou et al., 2026) | 22.29 | 0.098 | 0.062 | 0.146 |
 | **4DGS-Fixer (ours)** | **24.18** | **0.086** | **0.053** | **0.128** |
 
-## <a id="getting-started" name="getting-started">🧭</a> Getting started
+## <a id="getting-started" name="getting-started"></a>🧭 Getting started
 
 The walkthrough uses **50 frames of one scene**. Run the Bash commands from the repository root. Keep the same shell open so the scene paths remain available across Conda environments.
 
@@ -69,7 +69,7 @@ The walkthrough uses **50 frames of one scene**. Run the Bash commands from the 
 
 Some components restrict use to non-commercial research. Review the [license terms](#license) before use.
 
-## <a id="installation" name="installation">🔧</a> Installation
+## <a id="installation" name="installation"></a>🔧 Installation
 
 Use Linux with an NVIDIA GPU, a C++ compiler and a CUDA toolkit compatible with your PyTorch build. The examples use Python 3.10, PyTorch 2.6 and CUDA 12.6. Check that `nvidia-smi` and `nvcc --version` work before building the extensions.
 
@@ -140,7 +140,7 @@ conda activate 4dgsfixer
 
 </details>
 
-## <a id="checkpoints" name="checkpoints">💾</a> Checkpoints
+## <a id="checkpoints" name="checkpoints"></a>💾 Checkpoints
 
 Download only the weights needed for your next step. The [LPIPS metric](thirdparty/gaussian_splatting/lpipsPyTorch/modules/utils.py) may also download weights on first use, including during baseline evaluation.
 
@@ -178,7 +178,7 @@ python script/download_checkpoints.py
 
 To fetch a subset of the five models, use `--only` followed by the folder names, for example `python script/download_checkpoints.py --only GSFixer CogVideoX-5b-I2V`. If a download requires authentication, set `HF_TOKEN` in your environment.
 
-## <a id="prepare-a-scene" name="prepare-a-scene">📸</a> Prepare a scene
+## <a id="prepare-a-scene" name="prepare-a-scene"></a>📸 Prepare a scene
 
 The example uses `sear_steak` from [Neural 3D Video](https://github.com/facebookresearch/Neural_3D_Video). Set these paths once, including when starting from prepared data. Use absolute paths without spaces for the data directories. Set `FRAMES=300` for [multi-GPU training](#multi-gpu-training).
 
@@ -336,7 +336,7 @@ PYTHON
 
 </details>
 
-## <a id="training" name="training">🚀</a> Training
+## <a id="training" name="training"></a>🚀 Training
 
 Both examples use [N3D Lite](configs/n3d_lite/n3d.json) at half resolution for 15,000 iterations. Pass the **first timestamp directory** (`$SCENE/0`) to train on timestamps 0–49. Keep `--eval` enabled. Without it the [scene loader](thirdparty/gaussian_splatting/scene/dataset_readers.py) trains on every camera.
 
@@ -366,7 +366,7 @@ python train.py --quiet --eval \
 
 The model directory contains `cfg_args` and checkpoints under `point_cloud/iteration_10000/` and `point_cloud/iteration_15000/`. For a visual check of the restored targets, look under `$MODEL/repair_cache_visualization/`.
 
-## <a id="evaluation" name="evaluation">🎥</a> Evaluation
+## <a id="evaluation" name="evaluation"></a>🎥 Evaluation
 
 Use the `MODEL` value from either training command. [`test.py`](test.py) loads `$MODEL/cfg_args` and reads the prepared scene again. Keep the source data in place and use only trusted run directories. If the data moved, pass the new `--source_path "$SCENE/0"`.
 
@@ -389,7 +389,7 @@ Set `--valloader` explicitly because the training config only sets `loader`. To 
 
 [`train.py`](train.py) also writes `15000_train_test_average_metrics.json` at the end of training. Report its `test` section for held-out results. The combined average includes training views.
 
-## <a id="multi-gpu-training" name="multi-gpu-training">⚡</a> Multi-GPU training
+## <a id="multi-gpu-training" name="multi-gpu-training"></a>⚡ Multi-GPU training
 
 Prepare **300 timestamps** with `FRAMES=300`. Pass the scene root to [the launcher](parallel_train.py). It assigns six independent 50-frame segments starting at 0, 50, 100, 150, 200 and 250 to available GPUs. Choose one command per experiment and use a fresh output directory.
 
@@ -427,7 +427,7 @@ Keep the individual checkpoints for evaluation. Run the merge before standalone 
 
 </details>
 
-## <a id="troubleshooting" name="troubleshooting">🩺</a> Troubleshooting
+## <a id="troubleshooting" name="troubleshooting"></a>🩺 Troubleshooting
 
 | Symptom | What to check |
 |:--|:--|
@@ -439,7 +439,7 @@ Keep the individual checkpoints for evaluation. Run the merge before standalone 
 
 Run `python -m unittest discover -s tests -v` from the repository root for the CPU checks covering segmented training and merging.
 
-## <a id="project-layout" name="project-layout">📁</a> Project layout
+## <a id="project-layout" name="project-layout"></a>📁 Project layout
 
 ```text
 .
@@ -462,11 +462,11 @@ Run `python -m unittest discover -s tests -v` from the repository root for the C
 └── requirements.txt
 ```
 
-## <a id="acknowledgments" name="acknowledgments">🙏</a> Acknowledgments
+## <a id="acknowledgments" name="acknowledgments"></a>🙏 Acknowledgments
 
 We thank the authors of [Spacetime Gaussians](https://github.com/oppo-us-research/SpacetimeGaussians), [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting), [gsplat](https://github.com/nerfstudio-project/gsplat), [MVSAnywhere](https://github.com/nianticlabs/mvsanywhere) and [GSFixer](https://github.com/GVCLab/GSFixer) for sharing their implementations, and the [Neural 3D Video](https://github.com/facebookresearch/Neural_3D_Video) team for the dataset.
 
-## <a id="license" name="license">📄</a> License
+## <a id="license" name="license"></a>📄 License
 
 The [MIT License](LICENSE) applies only to our original, independent contributions.
 
@@ -474,7 +474,7 @@ Third-party code, derivative works, assets, and dependencies remain subject to
 their respective licenses and copyright notices. See the relevant license files
 and the notes for [MVSAnywhere](thirdparty/mvsanywhere/README.md) and [GSFixer](gsfixer/README.md).
 
-## <a id="citation" name="citation">📚</a> Citation
+## <a id="citation" name="citation"></a>📚 Citation
 
 If you use 4DGS-Fixer in your research, please cite our paper.
 
