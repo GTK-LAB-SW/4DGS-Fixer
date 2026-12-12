@@ -1,0 +1,44 @@
+name: Deploy 4DGS-Fixer project page
+
+on:
+  push:
+    branches: [project-page]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 4dgs-fixer-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/configure-pages@v5
+
+      - name: Prepare the static site
+        run: |
+          mkdir -p _site
+          cp index.html styles.css script.js _site/
+          cp -R assets _site/
+          test -s _site/index.html
+          test -s _site/assets/method/pipeline.png
+          test -s _site/assets/results/qualitative_paper.jpg
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
