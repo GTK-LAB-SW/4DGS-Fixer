@@ -90,7 +90,7 @@ a {
   min-height: 100vh;
   display: grid;
   align-items: center;
-  padding: 3.2rem 0 2.6rem;
+  padding: 4.4rem 0 2.6rem;
   background:
     linear-gradient(180deg, rgba(8, 12, 16, 0.7) 0%, rgba(8, 12, 16, 0.48) 38%, rgba(8, 12, 16, 0.76) 100%);
 }
@@ -483,9 +483,33 @@ a {
 
 .compare.splash-compare::before,
 .compare.splash-compare::after {
-  top: auto;
-  bottom: 1rem;
-  font-size: 0.8rem;
+  content: none;
+}
+
+/* Hero labels sit above the dark overlay so they keep full contrast */
+.splash-label {
+  position: absolute;
+  top: clamp(0.9rem, 2vw, 1.5rem);
+  z-index: 3;
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: #0b1a17;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.splash-label-before {
+  left: clamp(0.9rem, 2vw, 1.5rem);
+  background: #f5f7fa;
+}
+
+.splash-label-after {
+  right: clamp(0.9rem, 2vw, 1.5rem);
+  background: #9de6d3;
 }
 
 /* ---------- Sections ---------- */
@@ -1123,7 +1147,7 @@ a {
 
 @media (max-width: 760px) {
   .splash-overlay {
-    padding-top: 2.6rem;
+    padding-top: 4.2rem;
   }
 
   .metric-strip {
