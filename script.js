@@ -19,47 +19,24 @@
     }
   }
 
-  function initAutoSlide(root, range) {
+  function initAutoSlide(root) {
     if (!root.hasAttribute("data-auto-slide")) return;
 
     const min = 4;
     const max = 96;
     const periodMs = 8000;
-    let start = performance.now();
-    let paused = false;
-    let resumeTimer = null;
-    let raf = 0;
+    const start = performance.now();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const tick = (now) => {
-      if (!paused) {
-        const t = ((now - start) % periodMs) / periodMs;
-        // Smooth ping-pong (ease in-out), GeoFix-like continuous reveal
-        const wave = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
-        const p = min + (max - min) * wave;
-        setCompare(root, p);
-      }
-      raf = requestAnimationFrame(tick);
+      const t = ((now - start) % periodMs) / periodMs;
+      // Smooth ping-pong (ease in-out), GeoFix-like continuous reveal
+      const wave = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
+      setCompare(root, min + (max - min) * wave);
+      requestAnimationFrame(tick);
     };
-
-    const pause = () => {
-      paused = true;
-      if (resumeTimer) clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => {
-        paused = false;
-        start = performance.now();
-      }, 2200);
-    };
-
-    range?.addEventListener("pointerdown", pause);
-    range?.addEventListener("touchstart", pause, { passive: true });
-    range?.addEventListener("input", pause);
-    root.addEventListener("pointerdown", pause);
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCompare(root, 46);
-      return;
-    }
-    raf = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
   function initCompare(root) {
@@ -73,7 +50,7 @@
     const ro = new ResizeObserver(() => setCompare(root, Number(range?.value || 50)));
     ro.observe(root);
 
-    initAutoSlide(root, range);
+    initAutoSlide(root);
   }
 
   document.querySelectorAll("[data-compare]").forEach(initCompare);

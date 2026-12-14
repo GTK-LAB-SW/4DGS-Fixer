@@ -16,7 +16,7 @@
 </head>
 <body>
   <main id="top">
-    <!-- GeoFix-style first screen: comparison as background, content + abstract overlaid -->
+    <!-- GeoFix-style first screen: comparison as background, title + links overlaid -->
     <header class="splash">
       <div class="compare splash-compare" data-compare data-auto-slide data-label-before="Before" data-label-after="After">
         <img class="compare-after" src="assets/sliders/hero_after.jpg" alt="4DGS-Fixer" draggable="false" />
@@ -25,12 +25,7 @@
         </div>
         <div class="compare-handle" aria-hidden="true">
           <span class="compare-line"></span>
-          <span class="compare-knob">
-            <span class="compare-arrow compare-arrow-left"></span>
-            <span class="compare-arrow compare-arrow-right"></span>
-          </span>
         </div>
-        <input class="compare-range" type="range" min="0" max="100" value="42" aria-label="Drag to compare before and after" />
       </div>
 
       <div class="splash-overlay">
@@ -43,15 +38,15 @@
 
           <p class="authors">
             Haitao Huang<sup>1,*</sup>,
-            Shenghao Zhao<sup>2,*</sup>,
+            <a href="https://www.linkedin.com/in/shenghao-z-a051082a6/" target="_blank" rel="noopener noreferrer">Shenghao Zhao</a><sup>2,*</sup>,
             Boyuan Tian<sup>1</sup>,
-            Shin-Fang Chng<sup>1</sup>,
-            Songlin Yang<sup>3</sup>,
+            <a href="https://www.linkedin.com/in/shin-fang-chng-7765a1200" target="_blank" rel="noopener noreferrer">Shin-Fang Chng</a><sup>1</sup>,
+            <a href="https://songlin1998.github.io/" target="_blank" rel="noopener noreferrer">Songlin Yang</a><sup>3</sup>,
             Sheila Lim Yann Tsern<sup>2</sup>,
-            Huangying Zhan<sup>1,†</sup>,
-            Yi Xu<sup>1</sup>,
-            Anyi Rao<sup>3</sup>,
-            Frank Guan<sup>2</sup>
+            <a href="https://huangying-zhan.github.io/" target="_blank" rel="noopener noreferrer">Huangying Zhan</a><sup>1,†</sup>,
+            <a href="https://www.linkedin.com/in/yi-xu-42654823" target="_blank" rel="noopener noreferrer">Yi Xu</a><sup>1</sup>,
+            <a href="https://anyirao.com/" target="_blank" rel="noopener noreferrer">Anyi Rao</a><sup>3</sup>,
+            <a href="https://sites.google.com/view/frankguan/home" target="_blank" rel="noopener noreferrer">Frank Guan</a><sup>2</sup>
           </p>
 
           <div class="affiliation-logos" aria-label="Affiliations">
@@ -93,36 +88,38 @@
               <span>BibTeX</span>
             </a>
           </div>
-
-          <section class="splash-abstract" id="abstract">
-            <h2>Abstract</h2>
-            <div class="abstract-body">
-              <p>
-                This paper addresses dynamic scene synthesis from sparse-view videos.
-                Existing methods employ geometric priors, adaptive optimization, or density-control strategies
-                to improve 4D Gaussian modeling under sparse observations. However, they cannot fundamentally
-                resolve the ill-posed problem caused by insufficient observations and missing scene information.
-                Moreover, sparse-view 4D Gaussian Splatting (4DGS) often suffers from poor geometric initialization:
-                with only a few input views, COLMAP typically reconstructs sparse and incomplete point clouds,
-                leaving large scene regions without sufficient Gaussian support and making them difficult to recover
-                through subsequent optimization.
-              </p>
-              <p>
-                To address these limitations, we propose a novel iterative refinement framework based on a video
-                diffusion model to improve the completeness and consistency of dynamic 4D scenes. Specifically,
-                we first estimate multi-view depth maps and fuse them into dense point clouds to provide more
-                complete geometric initialization for a dynamic 4DGS representation. We then employ a pretrained
-                video restoration model to refine sequences rendered along novel camera trajectories at different
-                time steps. The restored sequences serve as pseudo-supervision to regularize and iteratively refine
-                the 4DGS representation. Experiments on a widely used benchmark dataset show that our method
-                substantially outperforms existing baselines, improving PSNR by nearly 2&nbsp;dB over the previous
-                best method.
-              </p>
-            </div>
-          </section>
         </div>
       </div>
     </header>
+
+    <section class="section alt" id="abstract">
+      <div class="wrap">
+        <h2>Abstract</h2>
+        <div class="abstract-body">
+          <p>
+            This paper addresses dynamic scene synthesis from sparse-view videos.
+            Existing methods employ geometric priors, adaptive optimization, or density-control strategies
+            to improve 4D Gaussian modeling under sparse observations. However, they cannot fundamentally
+            resolve the ill-posed problem caused by insufficient observations and missing scene information.
+            Moreover, sparse-view 4D Gaussian Splatting (4DGS) often suffers from poor geometric initialization:
+            with only a few input views, COLMAP typically reconstructs sparse and incomplete point clouds,
+            leaving large scene regions without sufficient Gaussian support and making them difficult to recover
+            through subsequent optimization.
+          </p>
+          <p>
+            To address these limitations, we propose a novel iterative refinement framework based on a video
+            diffusion model to improve the completeness and consistency of dynamic 4D scenes. Specifically,
+            we first estimate multi-view depth maps and fuse them into dense point clouds to provide more
+            complete geometric initialization for a dynamic 4DGS representation. We then employ a pretrained
+            video restoration model to refine sequences rendered along novel camera trajectories at different
+            time steps. The restored sequences serve as pseudo-supervision to regularize and iteratively refine
+            the 4DGS representation. Experiments on a widely used benchmark dataset show that our method
+            substantially outperforms existing baselines, improving PSNR by nearly 2&nbsp;dB over the previous
+            best method.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="method">
       <div class="wrap">
@@ -239,9 +236,9 @@
         <p class="section-lead">Choose a scene and drag the divider to compare the dense initialization with 4DGS-Fixer.</p>
         <div class="scene-viewer">
           <div class="compare" data-compare data-label-before="Dense initialization" data-label-after="4DGS-Fixer">
-            <img class="compare-after" src="assets/sliders/coffee_martini_after.jpg" alt="4DGS-Fixer" draggable="false" />
+            <img class="compare-after" src="assets/sliders/cook_spinach_after.jpg" alt="4DGS-Fixer" draggable="false" />
             <div class="compare-before-wrap">
-              <img class="compare-before" src="assets/sliders/coffee_martini_before.jpg" alt="Dense initialization" draggable="false" />
+              <img class="compare-before" src="assets/sliders/cook_spinach_before.jpg" alt="Dense initialization" draggable="false" />
             </div>
             <div class="compare-handle" aria-hidden="true">
               <span class="compare-line"></span>
@@ -254,17 +251,17 @@
           </div>
           <div>
             <div class="scene-heading" aria-live="polite" aria-atomic="true">
-              <h3 id="scene-title">Coffee Martini</h3>
+              <h3 id="scene-title">Cook Spinach</h3>
               <span class="scene-count">01 / 06</span>
             </div>
             <div class="scene-picker" role="group" aria-label="Select a scene">
-              <button type="button" aria-pressed="true" data-before="assets/sliders/coffee_martini_before.jpg">
-                <img src="assets/sliders/coffee_martini_after.jpg" alt="" />
-                Coffee Martini
-              </button>
-              <button type="button" aria-pressed="false" data-before="assets/sliders/cook_spinach_before.jpg">
+              <button type="button" aria-pressed="true" data-before="assets/sliders/cook_spinach_before.jpg">
                 <img src="assets/sliders/cook_spinach_after.jpg" alt="" />
                 Cook Spinach
+              </button>
+              <button type="button" aria-pressed="false" data-before="assets/sliders/coffee_martini_before.jpg">
+                <img src="assets/sliders/coffee_martini_after.jpg" alt="" />
+                Coffee Martini
               </button>
               <button type="button" aria-pressed="false" data-before="assets/sliders/cut_roasted_beef_before.jpg">
                 <img src="assets/sliders/cut_roasted_beef_after.jpg" alt="" />
