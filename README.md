@@ -6,16 +6,16 @@
 </p>
 
 <p align="center">
-  Haitao Huang<sup>1,*</sup>, Shenghao Zhao<sup>2,*</sup>, Boyuan Tian<sup>1</sup>,
-  Shin-Fang Chng<sup>1</sup>, Songlin Yang<sup>3</sup>,<br>
-  Sheila Lim Yann Tsern<sup>2</sup>, Huangying Zhan<sup>1,†</sup>, Yi Xu<sup>1</sup>,
-  Anyi Rao<sup>3</sup>, Frank Guan<sup>2</sup>
+  Haitao Huang<sup>1,*</sup>, <a href="https://www.linkedin.com/in/shenghao-z-a051082a6/">Shenghao Zhao</a><sup>2,*</sup>, Boyuan Tian<sup>1</sup>,
+  <a href="https://www.linkedin.com/in/shin-fang-chng-7765a1200">Shin-Fang Chng</a><sup>1</sup>, <a href="https://songlin1998.github.io/">Songlin Yang</a><sup>3</sup>,<br>
+  Sheila Lim Yann Tsern<sup>2</sup>, <a href="https://huangying-zhan.github.io/">Huangying Zhan</a><sup>1,†</sup>, <a href="https://www.linkedin.com/in/yi-xu-42654823">Yi Xu</a><sup>1</sup>,
+  <a href="https://anyirao.com/">Anyi Rao</a><sup>3</sup>, <a href="https://sites.google.com/view/frankguan/home">Frank Guan</a><sup>2</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup> Goertek Alpha Labs &nbsp;·&nbsp;
-  <sup>2</sup> Singapore Institute of Technology &nbsp;·&nbsp;
-  <sup>3</sup> The Hong Kong University of Science and Technology<br>
+  <sup>1</sup> <a href="https://www.goertek.com/">Goertek Alpha Labs</a> &nbsp;·&nbsp;
+  <sup>2</sup> <a href="https://www.singaporetech.edu.sg/">Singapore Institute of Technology</a> &nbsp;·&nbsp;
+  <sup>3</sup> <a href="https://www.hkust.edu.hk/">The Hong Kong University of Science and Technology</a><br>
   <sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author
 </p>
 
